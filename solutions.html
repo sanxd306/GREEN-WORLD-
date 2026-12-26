@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิธีการลดภาวะโลกร้อน | GREEN WORLD</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bs-body-font-family:'Noto Sans Thai',sans-serif;--forest:#14352a;--leaf:#3f9a62;--sun:#f2b134;--mint:#e8f3ec;--coral:#e8664a;--ink:#1d2b24}
+html{scroll-behavior:smooth}
+body{color:var(--ink);background:#fbfdfb;line-height:1.75}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--sun);z-index:2000}
+.navbar{background:var(--forest)}
+.navbar .nav-link{color:#cfe6d8;font-size:.92rem}
+.navbar .nav-link:hover,.navbar .nav-link.active{color:var(--sun)}
+.brand{font-weight:800;color:#fff;letter-spacing:.05em}
+.hero{position:relative;overflow:hidden;color:#fff;padding:110px 0 90px;background:radial-gradient(circle at 85% 20%,#2f7a55 0,transparent 45%),linear-gradient(160deg,#0e271f,#1d5b40)}
+.hero h1{font-weight:800;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.25}
+.earth{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle at 35% 30%,#7fd0a0,#2e8a5b 45%,#1b5a4a 70%);box-shadow:inset -25px -25px 50px rgba(0,0,0,.35),0 0 0 14px rgba(242,177,52,.12),0 0 0 34px rgba(242,177,52,.07);animation:pulse 4s ease-in-out infinite}
+.earth::after{content:"";position:absolute;inset:0;display:grid;place-items:center;font-size:8rem}
+@keyframes pulse{50%{box-shadow:inset -25px -25px 50px rgba(0,0,0,.35),0 0 0 22px rgba(232,102,74,.22),0 0 0 50px rgba(232,102,74,.08)}}
+@media(prefers-reduced-motion:reduce){.earth{animation:none}html{scroll-behavior:auto}}
+.btn-sun{background:var(--sun);color:#3a2a00;font-weight:600;border:0}.btn-sun:hover{background:#ffc552}
+.statbar{background:var(--sun);color:#2b2000;padding:28px 0}
+.statbar .n{font-size:2.3rem;font-weight:800;line-height:1.1}
+.statbar small{display:block}
+section{padding:72px 0}
+.alt{background:var(--mint)}
+.dark{background:var(--forest);color:#e3f1e8}
+.dark h2.title{color:#fff}
+h2.title{font-weight:800;color:var(--forest);position:relative;padding-bottom:14px;margin-bottom:10px}
+h2.title::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--leaf),var(--sun))}
+.sub{color:#5b6b62;max-width:70ch;margin-bottom:34px}
+.dark .sub{color:#b5d3c1}
+.card{border:0;border-radius:1rem;box-shadow:0 4px 18px rgba(20,53,42,.09)}
+.card h3,.card h4{font-size:1.1rem;font-weight:700;color:var(--forest)}
+.ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;background:var(--mint);margin-bottom:12px}
+.card.top{border-top:5px solid var(--leaf)}
+.card.warn{border-top:5px solid var(--coral)}
+.nav-pills .nav-link{color:var(--forest);font-weight:600}
+.nav-pills .nav-link.active{background:var(--forest)}
+.accordion-button:not(.collapsed){background:var(--mint);color:var(--forest)}
+.timeline{border-left:4px solid var(--leaf);padding-left:24px}
+.timeline .t{position:relative;margin-bottom:26px}
+.timeline .t::before{content:"";position:absolute;left:-35px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--sun);border:4px solid #fff;box-shadow:0 0 0 2px var(--leaf)}
+.note{border-left:5px solid var(--sun);background:#fff8e6;padding:14px 18px;border-radius:.5rem}
+.src{font-size:.78rem;color:#6b7c72}
+.dark .src{color:#9fc4ad}
+.quiz-opt{cursor:pointer;background:#fff;border:2px solid #d6e5db;border-radius:.6rem;padding:10px 14px;margin-bottom:8px}
+.quiz-opt:hover{border-color:var(--leaf)}
+.quiz-opt.correct{background:#d4efdc;border-color:var(--leaf)}
+.quiz-opt.wrong{background:#fbdcdc;border-color:var(--coral)}
+.pledge label{cursor:pointer}
+.progress{height:14px}.progress-bar{background:var(--leaf)}
+#top{position:fixed;right:18px;bottom:18px;display:none;z-index:1500;border-radius:50%;width:46px;height:46px;background:var(--sun);border:0;font-size:1.2rem}
+.fig img{width:100%;border-radius:.75rem;object-fit:cover;background:#dfeee5;box-shadow:0 4px 18px rgba(20,53,42,.15)}
+.fig figcaption{font-size:.82rem;color:#55665c;margin-top:8px;line-height:1.55}
+.dark .fig figcaption{color:#b5d3c1}
+.hero-img{width:100%;border-radius:1.2rem;box-shadow:0 20px 50px rgba(0,0,0,.45);aspect-ratio:4/3;object-fit:cover}
+.hero .fig figcaption{color:#b5d3c1}
+/* natural theme */
+:root{--forest:#1f4a34;--leaf:#4d8a5a;--sun:#e3a935;--mint:#eef2e3}
+body{background:#fbfaf3}
+.hero{background:linear-gradient(180deg,rgba(12,36,26,.45),rgba(12,36,26,.82)),url("https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg") center/cover no-repeat;padding:130px 0 120px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:56px;background:var(--sun);border-radius:56px 56px 0 0}
+.glass{background:rgba(255,255,255,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:1.6rem;padding:24px;color:#fff}
+.glass a{color:#fff;text-decoration:none;display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.glass a:last-child{border-bottom:0}
+.alt{background:#eef2e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 90c0-30 20-50 50-55-2 30-20 52-50 55z' fill='%234d8a5a' fill-opacity='.07'/%3E%3Cpath d='M85 40c10-12 22-14 32-10-2 12-12 22-26 22z' fill='%234d8a5a' fill-opacity='.06'/%3E%3C/svg%3E")}
+.alt,.dark{border-radius:56px 56px 0 0;margin-top:-28px;position:relative}
+.sol{overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;border-radius:1.6rem .6rem 1.6rem .6rem}
+.sol:hover,.sol:focus{transform:translateY(-6px);box-shadow:0 14px 30px rgba(31,74,52,.22);outline:0}
+.sol-img{width:100%;height:190px;object-fit:cover;background:#dfe8d6}
+.sol .more{color:var(--leaf);font-weight:600}
+.modal-content{border-radius:1.4rem;overflow:hidden}
+.modal-header{background:var(--mint)}
+.modal-body figure img{width:100%;max-height:340px;object-fit:cover;border-radius:.75rem;background:#dfe8d6}
+.modal-body h6{color:var(--forest);font-weight:700;margin-top:18px}
+/* beautiful extras */
+body{counter-reset:sec}
+section{counter-increment:sec}
+::selection{background:var(--sun);color:#2b2000}
+.navbar{background:rgba(20,53,42,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 18px rgba(0,0,0,.18)}
+.brand::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;background:var(--sun);border-radius:0 100% 0 100%;transform:rotate(-8deg)}
+.hero{padding:150px 0 140px}
+.hero .eyebrow{display:inline-block;padding:7px 18px;border:1px solid rgba(255,255,255,.4);border-radius:50px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:.85rem;letter-spacing:.08em;margin-bottom:22px}
+.hero h1{text-shadow:0 3px 24px rgba(0,0,0,.45);font-size:clamp(2.3rem,6vw,4.2rem)}
+.hero .lead{max-width:60ch;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero .btn{border-radius:50px;padding:.75rem 1.7rem;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s}
+.hero .btn:hover{transform:translateY(-3px)}
+.hero .container{position:relative;z-index:2}
+.scroll-cue{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);color:#fff;text-decoration:none;font-size:.78rem;letter-spacing:.2em;z-index:2;text-align:center;opacity:.85}
+.scroll-cue span{display:block;width:2px;height:34px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.leaf{position:absolute;top:-40px;border-radius:0 100% 0 100%;opacity:0;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.5}100%{transform:translate(90px,105vh) rotate(420deg);opacity:0}}
+.statbar{background:linear-gradient(100deg,#e3a935,#f0c05a 55%,#e3a935);box-shadow:inset 0 10px 24px rgba(0,0,0,.06)}
+.statbar .n{font-size:2.6rem;color:#2b2000}
+h2.title{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+h2.title::before{content:counter(sec,decimal-leading-zero) "  /  GREEN WORLD";display:block;font-size:.74rem;font-weight:600;letter-spacing:.22em;color:var(--leaf);margin-bottom:4px}
+.dark h2.title::before{color:var(--sun)}
+.card{transition:transform .3s,box-shadow .3s;border-radius:1.4rem .5rem 1.4rem .5rem}
+.card:not(.sol):hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,74,52,.16)}
+.card.top{border-top:0;position:relative;overflow:hidden}
+.card.top::before,.card.warn::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--leaf),var(--sun))}
+.card.warn{border-top:0;position:relative;overflow:hidden}
+.card.warn::before{background:linear-gradient(90deg,var(--coral),var(--sun))}
+.fig{overflow:hidden;border-radius:.9rem}
+.fig img{transition:transform .6s}
+.fig:hover img{transform:scale(1.04)}
+.timeline{border-image:linear-gradient(var(--leaf),var(--sun)) 1}
+.note{border-radius:.8rem;box-shadow:0 4px 14px rgba(227,169,53,.16)}
+.nav-pills .nav-link{border-radius:50px}
+.accordion-item{border-radius:1rem!important;overflow:hidden;margin-bottom:10px;border:1px solid #dbe6d2}
+.accordion-button{font-weight:600}
+.quiz-opt{transition:transform .15s,border-color .15s}
+.quiz-opt:hover{transform:translateX(4px)}
+.progress{border-radius:50px;background:#dfe8d6}
+.progress-bar{background:linear-gradient(90deg,var(--leaf),var(--sun));transition:width .5s}
+/* forest backdrop for all pages */
+body{background:#0e271f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(12,36,26,.45),rgba(12,36,26,.62)),url("https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg") center/cover no-repeat}
+section{background-color:rgba(251,250,243,.90)}
+section.alt{background-color:rgba(232,240,222,.88)}
+section.dark{background-color:rgba(10,32,23,.80)}
+section{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.card{background:rgba(255,255,255,.94)}
+.forest-band{position:relative;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:90px 20px 110px;background:linear-gradient(rgba(10,32,23,.38),rgba(10,32,23,.62)),var(--bg) center/cover fixed no-repeat}
+.forest-band p{max-width:30ch;margin:0 auto;font-size:clamp(1.5rem,3.6vw,2.5rem);font-weight:800;line-height:1.4;text-shadow:0 3px 22px rgba(0,0,0,.55)}
+.forest-band small{display:block;margin-top:14px;font-weight:400;font-size:.9rem;letter-spacing:.14em;color:#e9d9a0}
+.forest-band .cr{position:absolute;right:14px;bottom:44px;font-size:.7rem;color:rgba(255,255,255,.7)}
+h2.title{display:inline-block}
+h2.title::after{width:100%;height:4px;opacity:.9}
+@media(max-width:768px){.forest-band{background-attachment:scroll}}
+footer{background:linear-gradient(180deg,#14352a,#0b2119)}
+.js .rv:not(.in){opacity:0}
+.rv.in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.leaf,.scroll-cue span{animation:none}.js .rv:not(.in){opacity:1}.rv.in{animation:none}}
+footer{background:#0e271f;color:#b5d3c1;padding:36px 0}
+footer a,.dark a{color:var(--sun)}
+a.s{color:var(--forest);word-break:break-all}
+/* multi-page */
+.page-hero{position:relative;overflow:hidden;color:#fff;padding:120px 0 120px;background:linear-gradient(180deg,rgba(12,36,26,.5),rgba(12,36,26,.8)),var(--bg) center/cover no-repeat}
+.page-hero .container{position:relative;z-index:2}
+.page-hero h1{font-weight:800;font-size:clamp(2rem,5vw,3.4rem);text-shadow:0 3px 24px rgba(0,0,0,.5);line-height:1.25}
+.page-hero .lead{max-width:64ch;margin-top:14px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.page-hero .eyebrow{display:inline-block;padding:7px 18px;border:1px solid rgba(255,255,255,.4);border-radius:50px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:.85rem;letter-spacing:.08em;margin-bottom:20px}
+.page>section{margin-top:-44px!important;border-radius:48px 48px 0 0!important;position:relative}
+.page>section~section{margin-top:0!important;border-radius:0!important}
+.nav-link.active{color:var(--sun)!important;font-weight:600}
+.explore{display:block;text-decoration:none;color:inherit;overflow:hidden}
+.explore img{width:100%;height:170px;object-fit:cover;background:#dfe8d6;transition:transform .6s}
+.explore:hover img{transform:scale(1.06)}
+.explore .num{font-size:.75rem;letter-spacing:.2em;color:var(--leaf);font-weight:600}
+.explore h3{font-size:1.15rem;font-weight:700;color:var(--forest);margin:4px 0 8px}
+.explore p{color:#4a5b51;margin-bottom:10px;font-size:.95rem}
+.explore .more{color:var(--leaf);font-weight:600}
+/* Google Forms style quiz */
+.gf-wrap{max-width:770px;margin:0 auto}
+.gf-card{background:#fff;border-radius:10px;border:1px solid #dadce0;padding:22px 24px;margin-bottom:12px;position:relative}
+.gf-head{border-top:10px solid var(--forest)}
+.gf-card:focus-within{border-left:6px solid var(--forest)}
+.gf-card.err{border-color:#d93025}
+.gf-card .req{color:#d93025}
+.gf-q{display:block;font-size:1.02rem;font-weight:500;margin-bottom:12px}
+.gf-opt{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:8px;cursor:pointer;margin:0}
+.gf-opt:hover{background:#f1f6ee}
+.gf-opt input{accent-color:var(--forest);width:18px;height:18px;flex:none}
+.gf-msg{display:none;color:#d93025;font-size:.85rem;margin-top:8px}
+.gf-card.err .gf-msg{display:block}
+.gf-res.ok{border-left:6px solid var(--leaf)}
+.gf-res.no{border-left:6px solid #d93025}
+.gf-ans{font-size:.88rem;margin-top:10px;padding:8px 12px;border-radius:8px;background:#f1f6ee}
+</style>
+</head>
+<body class="page">
+<div id="bar"></div>
+<nav class="navbar navbar-expand-xl navbar-dark sticky-top">
+ <div class="container">
+  <a class="navbar-brand brand" href="index.html">GREEN WORLD</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainnav" aria-label="เปิดเมนู"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="mainnav">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+    <li class="nav-item"><a class="nav-link" href="knowledge.html">ความรู้เบื้องต้น</a></li>
+    <li class="nav-item"><a class="nav-link" href="impact.html">ผลกระทบ</a></li>
+    <li class="nav-item"><a class="nav-link active" href="solutions.html">วิธีลดโลกร้อน</a></li>
+    <li class="nav-item"><a class="nav-link" href="conserve.html">อนุรักษ์สิ่งแวดล้อม</a></li>
+    <li class="nav-item"><a class="nav-link" href="activities.html">กิจกรรมรักษ์โลก</a></li>
+    <li class="nav-item"><a class="nav-link" href="facts.html">เกร็ดความรู้</a></li>
+    <li class="nav-item"><a class="nav-link" href="quiz.html">แบบทดสอบ</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">เกี่ยวกับเรา</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+<header class="page-hero" style="--bg:url('https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg')"><div class="container"><span class="eyebrow">GREEN WORLD · หน้า 3/8</span><h1>วิธีการลดภาวะโลกร้อน</h1><p class="lead mb-0">IPCC ย้ำว่าการลดการปล่อยก๊าซเรือนกระจกอย่างรวดเร็วในทศวรรษนี้ เป็นตัวกำหนดว่าจะจำกัดโลกร้อนที่ 1.5°C หรือ 2°C ได้หรือไม่ ทั้งภาคนโยบาย ธุรกิจ และตัวเราเอง</p></div></header>
+<section id="solutions">
+ <div class="container">
+  
+  
+  
+  
+  <h3 class="h5 fw-bold mb-3">สิ่งที่ทำได้ในชีวิตประจำวัน <span class="fw-normal text-muted fs-6">(กดที่การ์ดเพื่ออ่านรายละเอียด)</span></h3>
+  <div class="row g-4 mb-5" id="solGrid"></div>
+
+  <h3 class="h5 fw-bold mb-3">ภาพใหญ่ในระดับโลกและประเทศไทย</h3>
+  <div class="row g-4">
+   <div class="col-md-6"><div class="card warn h-100 p-4"><h4>ข้อสรุปจาก IPCC</h4>
+    <ul class="mb-0">
+     <li>เส้นทางที่จำกัดโลกร้อนไม่เกิน 1.5°C ต้องลดการปล่อยลงอย่างรวดเร็วและลึก และส่วนใหญ่ต้องเริ่มทันที</li>
+     <li>ต้องเปลี่ยนจากเชื้อเพลิงฟอสซิลสู่พลังงานสะอาด และใช้พลังงานอย่างมีประสิทธิภาพ IPCC ระบุว่าถ่านหินราว 80% ก๊าซราว 50% และน้ำมันราว 30% ของปริมาณสำรองที่ทราบ จะต้องไม่ถูกเผา หากต้องการจำกัดโลกร้อนไว้ที่ 2°C</li>
+     <li>ณ ปี 2023 เรามีแนวโน้มเข้าใกล้ 1.5°C ในระยะใกล้ แต่ยังมีทางจำกัดไม่ให้เกินได้หากลงมือเร็ว</li>
+    </ul></div></div>
+   <div class="col-md-6"><div class="card warn h-100 p-4"><h4>เป้าหมายของประเทศไทย</h4>
+    <ul class="mb-0">
+     <li>ประกาศในเวที COP26 ว่าจะบรรลุความเป็นกลางทางคาร์บอนในปี 2050 (พ.ศ. 2593) และปล่อยก๊าซเรือนกระจกสุทธิเป็นศูนย์ในปี 2065 (พ.ศ. 2608)</li>
+     <li>เป้าหมายปี 2030 ยกระดับเป็นลด 30–40% จากกรณีฐาน ส่วนแผน NDC ฉบับล่าสุดตั้งเป้าลดให้เหลือไม่เกิน 152 ล้านตัน CO₂ เทียบเท่า หรือลด 47% จากปีฐาน 2019 ในช่วงปี 2031–2035</li>
+     <li>ปี 2024 ภาคไฟฟ้าใช้เชื้อเพลิงฟอสซิลราว 2 ใน 3 (ก๊าซธรรมชาติ 59% ถ่านหิน 10%) จึงต้องเร่งเพิ่มพลังงานหมุนเวียน เช่น โซลาร์</li>
+    </ul>
+    <p class="src mt-2 mb-0">เป้าหมายอาจมีการปรับปรุง ควรตรวจสอบข้อมูลล่าสุดจาก อบก. หรือกรมควบคุมมลพิษ</p></div></div>
+  </div>
+  <p class="src mt-3">แหล่งข้อมูล: IPCC AR6 Synthesis Report 2023; Thailand LT-LEDS (UNFCCC); กรมควบคุมมลพิษ; Thai PBS Policy Watch; Greenpeace Thailand</p>
+ </div>
+</section>
+<div class="forest-band" style="--bg:url('https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/Volunteers%20in%20Hakalau%20Forest.jpg?itok=dgBwek53')"><div><p>ต่อไป: อนุรักษ์สิ่งแวดล้อม</p><a class="btn btn-sun btn-lg mt-3" href="conserve.html">ไปหน้า อนุรักษ์สิ่งแวดล้อม →</a></div><span class="cr">ภาพ: USGS/USFWS</span></div>
+<div id="solModals"></div>
+<footer class="text-center"><div class="container">© 2026 GREEN WORLD · เว็บไซต์ให้ความรู้เรื่องการลดภาวะโลกร้อน<br><span class="small">จัดทำโดย นายพิตตินันท์ คำศรี · นายภาณุวิชญ์ เอียดทอง · นางสาวจันทร์จิรา บุญดี</span></div></footer>
+<button id="top" aria-label="กลับขึ้นด้านบน">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// solutions: clickable cards + modals with real photos
+const U='https://assets.science.nasa.gov/dynamicimage/assets/science/';
+const SOL=[
+{t:"ประหยัดพลังงานไฟฟ้า",img:U+"esd/climate/internal_resources/2716/power-station-374097-1920.jpeg?w=1024&h=682&fit=clip",cap:"โรงไฟฟ้าที่เผาเชื้อเพลิงฟอสซิล ภาพ: Pixabay/stevepb (ใช้โดย NASA)",short:"ไฟฟ้าส่วนใหญ่ยังผลิตจากเชื้อเพลิงฟอสซิล ใช้น้อยลงจึงปล่อย CO₂ น้อยลง",
+ why:"การเผาถ่านหิน น้ำมัน และก๊าซเพื่อผลิตไฟฟ้าปล่อย CO₂ ซึ่งเป็นก๊าซเรือนกระจกหลัก ตามข้อมูลของไทยในปี 2024 ไฟฟ้าราว 2 ใน 3 ยังมาจากเชื้อเพลิงฟอสซิล ทุกหน่วยไฟฟ้าที่เราประหยัดได้จึงช่วยลดการเผาเชื้อเพลิงโดยตรง",
+ steps:["เปลี่ยนเป็นหลอด LED: ตามข้อมูลของ ENERGY STAR หลอดที่ได้รับรองใช้พลังงานน้อยกว่าหลอดไส้ราว 70–90% และหลอดไส้ปล่อยพลังงานราว 90% เป็นความร้อน","ปิดไฟ พัดลม และเครื่องใช้ไฟฟ้าเมื่อไม่ใช้ และถอดปลั๊กอุปกรณ์ที่เสียบทิ้งไว้","ตั้งเครื่องปรับอากาศที่ประมาณ 25–26°C และล้างแอร์สม่ำเสมอ","เลือกเครื่องใช้ไฟฟ้าฉลากประหยัดไฟเบอร์ 5","ใช้แสงธรรมชาติและเปิดหน้าต่างระบายอากาศในช่วงที่อากาศเอื้อ"],
+ tip:"เริ่มวันนี้: เดินรอบบ้านหรือห้องเรียนแล้วปิดไฟและอุปกรณ์ที่ไม่มีคนใช้ 5 จุด",src:"ENERGY STAR (U.S. EPA/DOE), Thai PBS Policy Watch, NASA"},
+{t:"ลดการใช้พลาสติก",img:"https://response.restoration.noaa.gov/sites/default/files/styles/500width/public/images/%5Buid%5D/GNAM_STEVEN-1713%20%284%29.jpg?itok=EqGVvutl",cap:"ขวดแก้ว ขยะพลาสติก และเศษวัสดุอื่นบนชายหาด ภาพ: NOAA",short:"พลาสติกผลิตจากปิโตรเลียม และขยะที่หลุดรอดสู่ธรรมชาติใช้เวลานานมากกว่าจะย่อยสลาย",
+ why:"พลาสติกส่วนใหญ่ผลิตจากน้ำมันและก๊าซ การผลิตและการกำจัดจึงเกี่ยวข้องกับการปล่อยก๊าซเรือนกระจก NPS ระบุว่าพลาสติกมีตั้งแต่ขวดน้ำและถุงหิ้ว ไปจนถึงไมโครพลาสติกที่ปนอยู่ในสิ่งแวดล้อม การใช้น้อยลงตั้งแต่ต้นทางจึงได้ผลดีที่สุด",
+ steps:["พกถุงผ้า กระบอกน้ำ แก้วกาแฟ และปิ่นโตของตัวเอง","ปฏิเสธหลอดและช้อนส้อมพลาสติกที่ไม่จำเป็น","เลือกซื้อสินค้าเติมได้หรือบรรจุภัณฑ์น้อยชิ้น","ใช้ซ้ำให้คุ้ม เช่น ล้างกล่องและขวดเก็บของ","ร่วมกิจกรรมเก็บขยะริมทางหรือชายหาดกับเพื่อนและชุมชน"],
+ tip:"ท้าทายตัวเอง 7 วัน: ไม่รับถุงพลาสติกใหม่เลย แล้วนับว่าประหยัดได้กี่ใบ",src:"NOAA Marine Debris Program, National Park Service"},
+{t:"คัดแยกขยะและรีไซเคิล",img:"https://www.nps.gov/goga/learn/management/images/IMG_3288_web_1.gif",cap:"ถังแยกขยะที่ Crissy Field (สหรัฐอเมริกา) ภาพ: NPS",short:"ขยะอินทรีย์ในหลุมฝังกลบปล่อยมีเทน การแยกขยะช่วยลดปริมาณขยะและประหยัดทรัพยากร",
+ why:"EPA ระบุว่าการรีไซเคิลช่วยลดขยะที่ต้องฝังกลบหรือเผา และประหยัดพลังงาน เช่น รีไซเคิลขวดพลาสติก 10 ใบประหยัดพลังงานได้พอให้แล็ปท็อปทำงานนานกว่า 25 ชั่วโมง และข้อมูลปี 2018 ของสหรัฐฯ ระบุว่าการรีไซเคิลและทำปุ๋ยหมักขยะช่วยลดก๊าซเรือนกระจกได้กว่า 193 ล้านตัน CO₂ เทียบเท่า",
+ steps:["แยกอย่างน้อย 4 ประเภท: ขยะเปียก/อินทรีย์ ขยะรีไซเคิล ขยะทั่วไป และขยะอันตราย (สีถังอาจต่างกันตามท้องถิ่น)","ล้างภาชนะให้สะอาดและแห้ง ก่อนทิ้งลงถังรีไซเคิล ตามคำแนะนำของ EPA ไม่ควรมีเศษอาหารหรือของเหลวปน","นำเศษอาหารและเศษใบไม้ไปทำปุ๋ยหมัก","ทิ้งแบตเตอรี่ หลอดไฟ และอุปกรณ์อิเล็กทรอนิกส์ที่จุดรับเฉพาะ","สอบถามเทศบาลหรือโรงเรียนว่ารับขยะรีไซเคิลประเภทใดบ้าง"],
+ tip:"วางถังแยกขยะ 2 ใบในห้องเรียนหรือบ้าน ติดป้ายชัดเจน แล้วชั่งน้ำหนักขยะรีไซเคิลทุกสัปดาห์",src:"U.S. EPA (Recycling Basics and Benefits), National Park Service"},
+{t:"ใช้ขนส่งสาธารณะ",img:"https://npgallery.nps.gov/GetAsset/b35ca999-2c1b-4b45-8069-983ff38366f0/proxymdres.jpg?",cap:"รถรับส่งสาธารณะที่อุทยานแห่งชาติไซออน (สหรัฐอเมริกา) ภาพ: NPS / Wil Marischen",short:"นั่งด้วยกันหลายคนปล่อยก๊าซต่อคนน้อยกว่าขับรถคนเดียว และลดการจราจรหนาแน่น",
+ why:"การคมนาคมใช้เชื้อเพลิงฟอสซิลจำนวนมาก การใช้ระบบขนส่งร่วมกันช่วยลดจำนวนรถบนถนน NPS ระบุว่าระบบรถรับส่งในอุทยานช่วยลดความแออัดและมลพิษ รวมทั้งช่วยปกป้องพืชและสัตว์ ซึ่งใช้หลักการเดียวกับรถเมล์ รถไฟฟ้า และเรือโดยสารในเมืองของเรา",
+ steps:["ใช้รถประจำทาง รถไฟฟ้า หรือเรือโดยสารสำหรับทางไกลในเมือง","เดินหรือปั่นจักรยานสำหรับระยะทางสั้น ๆ","ชวนเพื่อนบ้านหรือเพื่อนร่วมงานแชร์รถ","วางแผนเส้นทางให้ครบหลายธุระในเที่ยวเดียว","บำรุงรักษารถให้อยู่ในสภาพดี เพื่อประหยัดน้ำมัน"],
+ tip:"ลองเลือก 1 วันต่อสัปดาห์เป็น วันไม่ใช้รถส่วนตัว แล้วจดว่าใช้เวลาและเงินต่างจากปกติอย่างไร",src:"National Park Service (Transit Partnerships), IPCC AR6"},
+{t:"ปลูกต้นไม้",img:"https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/Volunteers%20in%20Hakalau%20Forest.jpg?itok=dgBwek53",cap:"อาสาสมัครปลูกต้นไม้ในป่า Hakalau รัฐฮาวาย ต้นไม้ที่ปลูกเป็นที่อยู่ของนกท้องถิ่น ภาพ: USGS/USFWS (สาธารณสมบัติ)",short:"ต้นไม้ดูดซับ CO₂ ให้ร่มเงา และเป็นที่อยู่ของสัตว์",
+ why:"ต้นไม้ดูดซับ CO₂ จากอากาศและเก็บคาร์บอนไว้ในลำต้น NASA ประเมินว่าต้นไม้ในป่าแอมะซอนเพียงแห่งเดียวเก็บคาร์บอนได้มากกว่าก๊าซเรือนกระจกที่มนุษย์ปล่อยในเวลา 10 ปี เมื่อป่าถูกตัดหรือเผา คาร์บอนจะกลับสู่บรรยากาศ ดังนั้นการรักษาป่าเดิมสำคัญไม่น้อยกว่าการปลูกใหม่",
+ steps:["เลือกพันธุ์ไม้ท้องถิ่นที่เหมาะกับพื้นที่ ปรึกษาเทศบาล โรงเรียน หรือกรมป่าไม้","ขุดหลุมให้ใหญ่พอ ใส่ปุ๋ยหมัก และรดน้ำให้ชุ่มหลังปลูก","ติดป้ายชื่อต้นไม้และผลัดกันดูแลอย่างน้อยหนึ่งปี","เลือกจุดที่ต้นไม้โตเต็มวัยได้โดยไม่ชนสายไฟหรือท่อ","ปกป้องป่าและต้นไม้ใหญ่ที่มีอยู่แล้ว และไม่ซื้อไม้ผิดกฎหมาย"],
+ tip:"ปลูกแล้วไม่ใช่จบ: บันทึกความสูงของต้นไม้ทุกเดือน เพื่อดูว่ามันเติบโตอย่างไร",src:"NASA Earth Observatory, USGS / USFWS"},
+{t:"ลดการเผาขยะและเศษพืช",img:U+"esd/eo/content-feature/deforestation/images/slash_and_burn_children.jpg?w=540&h=334&fit=clip",cap:"การถางป่าโดยการเผาในเขตร้อน ภาพ: U.S. Forest Service ผ่าน NASA Earth Observatory",short:"การเผาปล่อย CO₂ และควันพิษ ควรเปลี่ยนเป็นการหมักปุ๋ยหรือไถกลบ",
+ why:"NASA อธิบายว่าการเผาป่าและเศษพืชปล่อย CO₂ ที่เคยเก็บไว้ในเนื้อไม้กลับสู่บรรยากาศ และในพื้นที่พรุ ไฟสามารถปล่อยก๊าซเรือนกระจกปริมาณมหาศาล นอกจากนี้ควันและฝุ่นละอองยังเป็นอันตรายต่อสุขภาพ",
+ steps:["ไม่เผาขยะที่บ้านหรือหน้าโรงเรียน ให้แยกขยะและส่งให้ระบบจัดเก็บ","เศษใบไม้และเศษอาหารนำไปทำปุ๋ยหมัก","เกษตรกรใช้วิธีไถกลบเศษพืช ทำปุ๋ยหมัก หรือส่งเศษพืชให้ผู้ใช้ประโยชน์แทนการเผา","แจ้งหน่วยงานท้องถิ่นเมื่อพบไฟป่าหรือการเผาในที่โล่ง","ป้องกันไฟป่าโดยไม่ทิ้งก้นบุหรี่และไม่ก่อกองไฟโดยไม่จำเป็น"],
+ tip:"ลองทำปุ๋ยหมักจากเศษใบไม้และเศษผักผลไม้ในโรงเรียน แล้วนำไปใส่ต้นไม้ในโครงการปลูกต้นไม้",src:"NASA Earth Observatory (Tropical Deforestation)"}
+];
+const grid=document.getElementById('solGrid'),mods=document.getElementById('solModals');
+SOL.forEach((x,i)=>{
+ grid.insertAdjacentHTML('beforeend','<div class="col-md-6 col-lg-4"><div class="card sol h-100" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m'+i+'"><img class="sol-img" loading="lazy" referrerpolicy="no-referrer" src="'+x.img+'" alt="'+x.t+'" onerror="this.style.display=\'none\'"><div class="p-4"><h4>'+x.t+'</h4><p>'+x.short+'</p><span class="more">อ่านรายละเอียด →</span></div></div></div>');
+ mods.insertAdjacentHTML('beforeend','<div class="modal fade" id="m'+i+'" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h5 fw-bold">'+x.t+'</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button></div><div class="modal-body"><figure class="fig m-0"><img loading="lazy" referrerpolicy="no-referrer" src="'+x.img+'" alt="'+x.t+'" onerror="this.closest(\'figure\').style.display=\'none\'"><figcaption>'+x.cap+'</figcaption></figure><h6>ทำไมถึงช่วยลดโลกร้อน</h6><p>'+x.why+'</p><h6>วิธีทำ</h6><ul>'+x.steps.map(t=>'<li>'+t+'</li>').join('')+'</ul><div class="note">'+x.tip+'</div><p class="src mt-3 mb-0">ที่มาข้อมูล: '+x.src+'</p></div></div></div></div>');
+});
+grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.sol');if(c){e.preventDefault();c.click()}}});
+
+
+
+// progress bar + back to top
+const bar=document.getElementById('bar'),topb=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';topb.style.display=h.scrollTop>500?'block':'none'});
+topb.onclick=()=>scrollTo({top:0});
+// counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to,d=+(el.dataset.dec||0);let s=null;
+ const step=t=>{s=s||t;const p=Math.min((t-s)/1200,1);el.textContent=(to*p).toFixed(d);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);io.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('.cnt').forEach(c=>io.observe(c));
+// falling leaves + reveal on scroll
+(function(){
+ document.documentElement.classList.add('js');
+ const hero=document.getElementById('home'),cols=['#7fc08d','#a8d5a2','#e3a935','#5fa774','#c9dd9b'];
+ if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<16;i++){const l=document.createElement('span');l.className='leaf';const z=10+Math.random()*16;
+   l.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;background:'+cols[i%cols.length]+';animation-duration:'+(9+Math.random()*9)+'s;animation-delay:'+(-Math.random()*14)+'s';
+   hero.appendChild(l)}
+ }
+ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  el.addEventListener('animationend',()=>el.classList.remove('rv','in'),{once:true});rio.unobserve(el)}),{threshold:.12});
+ document.querySelectorAll('section .card:not(.pledge),section h2.title,section .sub,section .fig,section .accordion,section .timeline,section .note').forEach((el,i)=>{
+  if(el.closest('.modal'))return;el.classList.add('rv');el.style.animationDelay=((i%4)*70)+'ms';rio.observe(el)});
+})();
+
+</script>
+</body>
+</html>

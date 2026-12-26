@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผลกระทบจากภาวะโลกร้อน | GREEN WORLD</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bs-body-font-family:'Noto Sans Thai',sans-serif;--forest:#14352a;--leaf:#3f9a62;--sun:#f2b134;--mint:#e8f3ec;--coral:#e8664a;--ink:#1d2b24}
+html{scroll-behavior:smooth}
+body{color:var(--ink);background:#fbfdfb;line-height:1.75}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--sun);z-index:2000}
+.navbar{background:var(--forest)}
+.navbar .nav-link{color:#cfe6d8;font-size:.92rem}
+.navbar .nav-link:hover,.navbar .nav-link.active{color:var(--sun)}
+.brand{font-weight:800;color:#fff;letter-spacing:.05em}
+.hero{position:relative;overflow:hidden;color:#fff;padding:110px 0 90px;background:radial-gradient(circle at 85% 20%,#2f7a55 0,transparent 45%),linear-gradient(160deg,#0e271f,#1d5b40)}
+.hero h1{font-weight:800;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.25}
+.earth{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle at 35% 30%,#7fd0a0,#2e8a5b 45%,#1b5a4a 70%);box-shadow:inset -25px -25px 50px rgba(0,0,0,.35),0 0 0 14px rgba(242,177,52,.12),0 0 0 34px rgba(242,177,52,.07);animation:pulse 4s ease-in-out infinite}
+.earth::after{content:"";position:absolute;inset:0;display:grid;place-items:center;font-size:8rem}
+@keyframes pulse{50%{box-shadow:inset -25px -25px 50px rgba(0,0,0,.35),0 0 0 22px rgba(232,102,74,.22),0 0 0 50px rgba(232,102,74,.08)}}
+@media(prefers-reduced-motion:reduce){.earth{animation:none}html{scroll-behavior:auto}}
+.btn-sun{background:var(--sun);color:#3a2a00;font-weight:600;border:0}.btn-sun:hover{background:#ffc552}
+.statbar{background:var(--sun);color:#2b2000;padding:28px 0}
+.statbar .n{font-size:2.3rem;font-weight:800;line-height:1.1}
+.statbar small{display:block}
+section{padding:72px 0}
+.alt{background:var(--mint)}
+.dark{background:var(--forest);color:#e3f1e8}
+.dark h2.title{color:#fff}
+h2.title{font-weight:800;color:var(--forest);position:relative;padding-bottom:14px;margin-bottom:10px}
+h2.title::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--leaf),var(--sun))}
+.sub{color:#5b6b62;max-width:70ch;margin-bottom:34px}
+.dark .sub{color:#b5d3c1}
+.card{border:0;border-radius:1rem;box-shadow:0 4px 18px rgba(20,53,42,.09)}
+.card h3,.card h4{font-size:1.1rem;font-weight:700;color:var(--forest)}
+.ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;background:var(--mint);margin-bottom:12px}
+.card.top{border-top:5px solid var(--leaf)}
+.card.warn{border-top:5px solid var(--coral)}
+.nav-pills .nav-link{color:var(--forest);font-weight:600}
+.nav-pills .nav-link.active{background:var(--forest)}
+.accordion-button:not(.collapsed){background:var(--mint);color:var(--forest)}
+.timeline{border-left:4px solid var(--leaf);padding-left:24px}
+.timeline .t{position:relative;margin-bottom:26px}
+.timeline .t::before{content:"";position:absolute;left:-35px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--sun);border:4px solid #fff;box-shadow:0 0 0 2px var(--leaf)}
+.note{border-left:5px solid var(--sun);background:#fff8e6;padding:14px 18px;border-radius:.5rem}
+.src{font-size:.78rem;color:#6b7c72}
+.dark .src{color:#9fc4ad}
+.quiz-opt{cursor:pointer;background:#fff;border:2px solid #d6e5db;border-radius:.6rem;padding:10px 14px;margin-bottom:8px}
+.quiz-opt:hover{border-color:var(--leaf)}
+.quiz-opt.correct{background:#d4efdc;border-color:var(--leaf)}
+.quiz-opt.wrong{background:#fbdcdc;border-color:var(--coral)}
+.pledge label{cursor:pointer}
+.progress{height:14px}.progress-bar{background:var(--leaf)}
+#top{position:fixed;right:18px;bottom:18px;display:none;z-index:1500;border-radius:50%;width:46px;height:46px;background:var(--sun);border:0;font-size:1.2rem}
+.fig img{width:100%;border-radius:.75rem;object-fit:cover;background:#dfeee5;box-shadow:0 4px 18px rgba(20,53,42,.15)}
+.fig figcaption{font-size:.82rem;color:#55665c;margin-top:8px;line-height:1.55}
+.dark .fig figcaption{color:#b5d3c1}
+.hero-img{width:100%;border-radius:1.2rem;box-shadow:0 20px 50px rgba(0,0,0,.45);aspect-ratio:4/3;object-fit:cover}
+.hero .fig figcaption{color:#b5d3c1}
+/* natural theme */
+:root{--forest:#1f4a34;--leaf:#4d8a5a;--sun:#e3a935;--mint:#eef2e3}
+body{background:#fbfaf3}
+.hero{background:linear-gradient(180deg,rgba(12,36,26,.45),rgba(12,36,26,.82)),url("https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg") center/cover no-repeat;padding:130px 0 120px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:56px;background:var(--sun);border-radius:56px 56px 0 0}
+.glass{background:rgba(255,255,255,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:1.6rem;padding:24px;color:#fff}
+.glass a{color:#fff;text-decoration:none;display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.glass a:last-child{border-bottom:0}
+.alt{background:#eef2e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 90c0-30 20-50 50-55-2 30-20 52-50 55z' fill='%234d8a5a' fill-opacity='.07'/%3E%3Cpath d='M85 40c10-12 22-14 32-10-2 12-12 22-26 22z' fill='%234d8a5a' fill-opacity='.06'/%3E%3C/svg%3E")}
+.alt,.dark{border-radius:56px 56px 0 0;margin-top:-28px;position:relative}
+.sol{overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;border-radius:1.6rem .6rem 1.6rem .6rem}
+.sol:hover,.sol:focus{transform:translateY(-6px);box-shadow:0 14px 30px rgba(31,74,52,.22);outline:0}
+.sol-img{width:100%;height:190px;object-fit:cover;background:#dfe8d6}
+.sol .more{color:var(--leaf);font-weight:600}
+.modal-content{border-radius:1.4rem;overflow:hidden}
+.modal-header{background:var(--mint)}
+.modal-body figure img{width:100%;max-height:340px;object-fit:cover;border-radius:.75rem;background:#dfe8d6}
+.modal-body h6{color:var(--forest);font-weight:700;margin-top:18px}
+/* beautiful extras */
+body{counter-reset:sec}
+section{counter-increment:sec}
+::selection{background:var(--sun);color:#2b2000}
+.navbar{background:rgba(20,53,42,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 18px rgba(0,0,0,.18)}
+.brand::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;background:var(--sun);border-radius:0 100% 0 100%;transform:rotate(-8deg)}
+.hero{padding:150px 0 140px}
+.hero .eyebrow{display:inline-block;padding:7px 18px;border:1px solid rgba(255,255,255,.4);border-radius:50px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:.85rem;letter-spacing:.08em;margin-bottom:22px}
+.hero h1{text-shadow:0 3px 24px rgba(0,0,0,.45);font-size:clamp(2.3rem,6vw,4.2rem)}
+.hero .lead{max-width:60ch;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero .btn{border-radius:50px;padding:.75rem 1.7rem;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s}
+.hero .btn:hover{transform:translateY(-3px)}
+.hero .container{position:relative;z-index:2}
+.scroll-cue{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);color:#fff;text-decoration:none;font-size:.78rem;letter-spacing:.2em;z-index:2;text-align:center;opacity:.85}
+.scroll-cue span{display:block;width:2px;height:34px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.leaf{position:absolute;top:-40px;border-radius:0 100% 0 100%;opacity:0;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.5}100%{transform:translate(90px,105vh) rotate(420deg);opacity:0}}
+.statbar{background:linear-gradient(100deg,#e3a935,#f0c05a 55%,#e3a935);box-shadow:inset 0 10px 24px rgba(0,0,0,.06)}
+.statbar .n{font-size:2.6rem;color:#2b2000}
+h2.title{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+h2.title::before{content:counter(sec,decimal-leading-zero) "  /  GREEN WORLD";display:block;font-size:.74rem;font-weight:600;letter-spacing:.22em;color:var(--leaf);margin-bottom:4px}
+.dark h2.title::before{color:var(--sun)}
+.card{transition:transform .3s,box-shadow .3s;border-radius:1.4rem .5rem 1.4rem .5rem}
+.card:not(.sol):hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,74,52,.16)}
+.card.top{border-top:0;position:relative;overflow:hidden}
+.card.top::before,.card.warn::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--leaf),var(--sun))}
+.card.warn{border-top:0;position:relative;overflow:hidden}
+.card.warn::before{background:linear-gradient(90deg,var(--coral),var(--sun))}
+.fig{overflow:hidden;border-radius:.9rem}
+.fig img{transition:transform .6s}
+.fig:hover img{transform:scale(1.04)}
+.timeline{border-image:linear-gradient(var(--leaf),var(--sun)) 1}
+.note{border-radius:.8rem;box-shadow:0 4px 14px rgba(227,169,53,.16)}
+.nav-pills .nav-link{border-radius:50px}
+.accordion-item{border-radius:1rem!important;overflow:hidden;margin-bottom:10px;border:1px solid #dbe6d2}
+.accordion-button{font-weight:600}
+.quiz-opt{transition:transform .15s,border-color .15s}
+.quiz-opt:hover{transform:translateX(4px)}
+.progress{border-radius:50px;background:#dfe8d6}
+.progress-bar{background:linear-gradient(90deg,var(--leaf),var(--sun));transition:width .5s}
+/* forest backdrop for all pages */
+body{background:#0e271f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(12,36,26,.45),rgba(12,36,26,.62)),url("https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg") center/cover no-repeat}
+section{background-color:rgba(251,250,243,.90)}
+section.alt{background-color:rgba(232,240,222,.88)}
+section.dark{background-color:rgba(10,32,23,.80)}
+section{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.card{background:rgba(255,255,255,.94)}
+.forest-band{position:relative;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:90px 20px 110px;background:linear-gradient(rgba(10,32,23,.38),rgba(10,32,23,.62)),var(--bg) center/cover fixed no-repeat}
+.forest-band p{max-width:30ch;margin:0 auto;font-size:clamp(1.5rem,3.6vw,2.5rem);font-weight:800;line-height:1.4;text-shadow:0 3px 22px rgba(0,0,0,.55)}
+.forest-band small{display:block;margin-top:14px;font-weight:400;font-size:.9rem;letter-spacing:.14em;color:#e9d9a0}
+.forest-band .cr{position:absolute;right:14px;bottom:44px;font-size:.7rem;color:rgba(255,255,255,.7)}
+h2.title{display:inline-block}
+h2.title::after{width:100%;height:4px;opacity:.9}
+@media(max-width:768px){.forest-band{background-attachment:scroll}}
+footer{background:linear-gradient(180deg,#14352a,#0b2119)}
+.js .rv:not(.in){opacity:0}
+.rv.in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.leaf,.scroll-cue span{animation:none}.js .rv:not(.in){opacity:1}.rv.in{animation:none}}
+footer{background:#0e271f;color:#b5d3c1;padding:36px 0}
+footer a,.dark a{color:var(--sun)}
+a.s{color:var(--forest);word-break:break-all}
+/* multi-page */
+.page-hero{position:relative;overflow:hidden;color:#fff;padding:120px 0 120px;background:linear-gradient(180deg,rgba(12,36,26,.5),rgba(12,36,26,.8)),var(--bg) center/cover no-repeat}
+.page-hero .container{position:relative;z-index:2}
+.page-hero h1{font-weight:800;font-size:clamp(2rem,5vw,3.4rem);text-shadow:0 3px 24px rgba(0,0,0,.5);line-height:1.25}
+.page-hero .lead{max-width:64ch;margin-top:14px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.page-hero .eyebrow{display:inline-block;padding:7px 18px;border:1px solid rgba(255,255,255,.4);border-radius:50px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:.85rem;letter-spacing:.08em;margin-bottom:20px}
+.page>section{margin-top:-44px!important;border-radius:48px 48px 0 0!important;position:relative}
+.page>section~section{margin-top:0!important;border-radius:0!important}
+.nav-link.active{color:var(--sun)!important;font-weight:600}
+.explore{display:block;text-decoration:none;color:inherit;overflow:hidden}
+.explore img{width:100%;height:170px;object-fit:cover;background:#dfe8d6;transition:transform .6s}
+.explore:hover img{transform:scale(1.06)}
+.explore .num{font-size:.75rem;letter-spacing:.2em;color:var(--leaf);font-weight:600}
+.explore h3{font-size:1.15rem;font-weight:700;color:var(--forest);margin:4px 0 8px}
+.explore p{color:#4a5b51;margin-bottom:10px;font-size:.95rem}
+.explore .more{color:var(--leaf);font-weight:600}
+/* Google Forms style quiz */
+.gf-wrap{max-width:770px;margin:0 auto}
+.gf-card{background:#fff;border-radius:10px;border:1px solid #dadce0;padding:22px 24px;margin-bottom:12px;position:relative}
+.gf-head{border-top:10px solid var(--forest)}
+.gf-card:focus-within{border-left:6px solid var(--forest)}
+.gf-card.err{border-color:#d93025}
+.gf-card .req{color:#d93025}
+.gf-q{display:block;font-size:1.02rem;font-weight:500;margin-bottom:12px}
+.gf-opt{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:8px;cursor:pointer;margin:0}
+.gf-opt:hover{background:#f1f6ee}
+.gf-opt input{accent-color:var(--forest);width:18px;height:18px;flex:none}
+.gf-msg{display:none;color:#d93025;font-size:.85rem;margin-top:8px}
+.gf-card.err .gf-msg{display:block}
+.gf-res.ok{border-left:6px solid var(--leaf)}
+.gf-res.no{border-left:6px solid #d93025}
+.gf-ans{font-size:.88rem;margin-top:10px;padding:8px 12px;border-radius:8px;background:#f1f6ee}
+</style>
+</head>
+<body class="page">
+<div id="bar"></div>
+<nav class="navbar navbar-expand-xl navbar-dark sticky-top">
+ <div class="container">
+  <a class="navbar-brand brand" href="index.html">GREEN WORLD</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainnav" aria-label="เปิดเมนู"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="mainnav">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+    <li class="nav-item"><a class="nav-link" href="knowledge.html">ความรู้เบื้องต้น</a></li>
+    <li class="nav-item"><a class="nav-link active" href="impact.html">ผลกระทบ</a></li>
+    <li class="nav-item"><a class="nav-link" href="solutions.html">วิธีลดโลกร้อน</a></li>
+    <li class="nav-item"><a class="nav-link" href="conserve.html">อนุรักษ์สิ่งแวดล้อม</a></li>
+    <li class="nav-item"><a class="nav-link" href="activities.html">กิจกรรมรักษ์โลก</a></li>
+    <li class="nav-item"><a class="nav-link" href="facts.html">เกร็ดความรู้</a></li>
+    <li class="nav-item"><a class="nav-link" href="quiz.html">แบบทดสอบ</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">เกี่ยวกับเรา</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+<header class="page-hero" style="--bg:url('https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/Volunteers%20in%20Hakalau%20Forest.jpg?itok=dgBwek53')"><div class="container"><span class="eyebrow">GREEN WORLD · หน้า 2/8</span><h1>ผลกระทบจากภาวะโลกร้อน</h1><p class="lead mb-0">ผลกระทบเกิดขึ้นแล้วในทุกภูมิภาค และเพิ่มขึ้นตามระดับอุณหภูมิที่สูงขึ้นทุกองศา</p></div></header>
+<section id="impact" class="alt">
+ <div class="container">
+  
+  
+  
+  
+  <div class="accordion" id="impAcc">
+   <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#i1"> ผลกระทบต่อสิ่งแวดล้อม</button></h3>
+    <div id="i1" class="accordion-collapse collapse show" data-bs-parent="#impAcc"><div class="accordion-body">
+     <ul class="mb-0">
+      <li><b>ระดับน้ำทะเลสูงขึ้น:</b> เพิ่มขึ้นมากกว่า 101 มม. ตั้งแต่เริ่มวัดด้วยดาวเทียมปี 1992 ทั้งจากน้ำทะเลขยายตัวเมื่อร้อน และจากธารน้ำแข็งกับแผ่นน้ำแข็งที่ละลาย ทำให้น้ำท่วมชายฝั่งบ่อยขึ้น</li>
+      <li><b>น้ำแข็งทะเลบางลงและลดลง:</b> พื้นน้ำสีเข้มดูดแสงมากกว่าน้ำแข็งสีขาว จึงทำให้อุณหภูมิยิ่งสูงขึ้น</li>
+      <li><b>มหาสมุทรร้อนและเป็นกรดมากขึ้น:</b> มหาสมุทรดูดซับความร้อนส่วนเกินราว 90% และเมื่อ CO₂ ละลายลงน้ำ น้ำทะเลจะเป็นกรดมากขึ้น กระทบระบบนิเวศทางทะเล</li>
+      <li><b>วัฏจักรน้ำรุนแรงขึ้น:</b> พื้นที่แห้งแล้งยิ่งแล้ง พื้นที่ชื้นยิ่งเกิดน้ำท่วมและพายุรุนแรง ไฟป่าเกิดบ่อยและรุนแรงขึ้น</li>
+     </ul></div></div></div>
+   <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#i2"> ผลกระทบต่อมนุษย์และสุขภาพ</button></h3>
+    <div id="i2" class="accordion-collapse collapse" data-bs-parent="#impAcc"><div class="accordion-body">
+     <p>องค์การอนามัยโลก (WHO) ระบุว่าการเปลี่ยนแปลงสภาพภูมิอากาศกระทบปัจจัยพื้นฐานของสุขภาพ ได้แก่ อากาศสะอาด น้ำดื่มปลอดภัย อาหารที่เพียงพอ และที่อยู่อาศัยที่มั่นคง</p>
+     <ul class="mb-0">
+      <li>โรคที่ไวต่อสภาพอากาศ เช่น ท้องร่วง ภาวะทุพโภชนาการ มาลาเรีย และไข้เลือดออก มีแนวโน้มแย่ลงเมื่อภูมิอากาศเปลี่ยน</li>
+      <li>คลื่นความร้อนเสี่ยงต่อโรคลมแดดและภาวะขาดน้ำ โดยเฉพาะผู้สูงอายุ เด็ก และผู้ที่ทำงานกลางแจ้ง</li>
+      <li>ประชากรในประเทศรายได้ต่ำได้รับผลกระทบมากที่สุด ทำให้ช่องว่างด้านความเท่าเทียมทางสุขภาพกว้างขึ้น</li>
+      <li>IPCC ประเมินว่าที่ความร้อน 1.9°C ครึ่งหนึ่งของประชากรโลกอาจเผชิญช่วงความร้อนชื้นระดับอันตรายถึงชีวิตภายในปี 2100</li>
+     </ul></div></div></div>
+   <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#i3"> ผลกระทบต่อสัตว์และระบบนิเวศ</button></h3>
+    <div id="i3" class="accordion-collapse collapse" data-bs-parent="#impAcc"><div class="accordion-body">
+     <ul class="mb-0">
+      <li>น้ำทะเลอุ่นและเป็นกรดทำให้ปะการังและสัตว์ทะเลที่สร้างเปลือกได้รับผลกระทบ</li>
+      <li>แพลงก์ตอนพืชซึ่งเป็นฐานของห่วงโซ่อาหารในทะเลเปลี่ยนแปลง NASA ติดตามด้วยดาวเทียม PACE</li>
+      <li>แหล่งที่อยู่อาศัยเปลี่ยน สัตว์บางชนิดต้องอพยพหรือเสี่ยงสูญพันธุ์ IPCC เตือนว่าการสูญเสียชนิดพันธุ์เป็นความเสียหายที่ย้อนกลับไม่ได้</li>
+     </ul></div></div></div>
+   <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#i4"> ผลกระทบต่อสภาพภูมิอากาศ</button></h3>
+    <div id="i4" class="accordion-collapse collapse" data-bs-parent="#impAcc"><div class="accordion-body">
+     <ul class="mb-0">
+      <li>เหตุการณ์สภาพอากาศสุดขั้ว เช่น คลื่นความร้อน ฝนหนัก และภัยแล้ง เกิดถี่และรุนแรงขึ้นในทุกภูมิภาค</li>
+      <li>งานวิจัยชี้ว่ามหาสมุทรที่อุ่นขึ้นเป็นปัจจัยสำคัญที่ทำให้พายุหลายลูกทวีกำลังอย่างรวดเร็ว และระดับน้ำทะเลที่สูงขึ้นทำให้คลื่นพายุซัดฝั่งรุนแรงขึ้น</li>
+      <li>IPCC ระบุว่าความเสี่ยงและความสูญเสียเพิ่มขึ้นในทุกระดับอุณหภูมิที่สูงขึ้น และโอกาสเกิดเหตุการณ์รุนแรงต่ำแต่เสียหายมหาศาลก็เพิ่มตาม</li>
+     </ul></div></div></div>
+  </div>
+  <h3 class="h5 fw-bold mt-5 mb-3">ภาพจากดาวเทียมและการสำรวจจริง</h3><div class="row g-4"><div class="col-md-6 col-lg-4"><figure class="fig m-0"><img src="https://science.nasa.gov/wp-content/uploads/2024/06/ssta-mur-2023233-lrg-3-1.png?w=768" alt="แผนที่อุณหภูมิผิวน้ำทะเลสูงกว่าปกติ สิงหาคม 2023" loading="lazy" referrerpolicy="no-referrer" style="" onerror="this.closest('figure').style.display='none'"><figcaption>อุณหภูมิผิวน้ำทะเลเทียบกับค่าปกติ สิงหาคม 2023 สีแดง/ส้มคือร้อนกว่าปกติ บางพื้นที่สูงกว่าปกติเกิน 3°C ภาพ: NASA</figcaption></figure></div><div class="col-md-6 col-lg-4"><figure class="fig m-0"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a030000/a031100/a031168/SeaLevel2021-09-15.1000_print.jpg?w=768&amp;h=576&amp;fit=clip" alt="ภาพจำลองระดับน้ำทะเลจากข้อมูลดาวเทียม" loading="lazy" referrerpolicy="no-referrer" style="" onerror="this.closest('figure').style.display='none'"><figcaption>ภาพจำลองการเปลี่ยนแปลงระดับน้ำทะเลจากข้อมูลดาวเทียมที่ NASA วัดอย่างต่อเนื่อง ระดับน้ำทะเลสูงขึ้นมากกว่า 101 มม. ตั้งแต่ปี 1992 ภาพ: NASA SVS</figcaption></figure></div><div class="col-md-6 col-lg-4"><figure class="fig m-0"><img src="https://science.nasa.gov/wp-content/uploads/2024/06/hurricane-lee-ri-sep-7-2023.gif" alt="ภาพเคลื่อนไหวพายุเฮอริเคนลีทวีกำลังแรงขึ้น" loading="lazy" referrerpolicy="no-referrer" style="" onerror="this.closest('figure').style.display='none'"><figcaption>พายุเฮอริเคนลีทวีกำลังอย่างรวดเร็วเหนือน้ำทะเลอุ่น 7 ก.ย. 2023 ภาพจากดาวเทียม GOES-East ภาพ: NASA/NOAA</figcaption></figure></div><div class="col-md-6"><figure class="fig m-0"><img src="https://science.nasa.gov/wp-content/uploads/2024/06/article-i-before-after-1000.jpg?w=768" alt="ภาพปะการังชุดเดียวกัน 3 ช่วงเวลา จากสีเหลืองปกติ เป็นสีขาว และเป็นสีน้ำตาลแตกหัก" loading="lazy" referrerpolicy="no-referrer" style="" onerror="this.closest('figure').style.display='none'"><figcaption>ปะการังฟอกขาว: แนวปะการังเดียวกันในอเมริกันซามัว ระหว่างปี 2014–2015 จากปกติ เป็นฟอกขาว และเสื่อมโทรม ภาพ: NOAA/XL Catlin Seaview Survey</figcaption></figure></div><div class="col-md-6"><figure class="fig m-0"><img src="https://science.nasa.gov/wp-content/uploads/2024/06/arcticseaice-dms-201185-06318-lrg.jpg?w=768" alt="น้ำแข็งทะเลอาร์กติกแตกเป็นรอยร้าวสีเข้ม" loading="lazy" referrerpolicy="no-referrer" style="" onerror="this.closest('figure').style.display='none'"><figcaption>น้ำแข็งทะเลอาร์กติกที่แตกตัว ถ่ายระหว่างการบินสำรวจ Operation IceBridge มี.ค. 2011 น้ำแข็งสีขาวสะท้อนแสง ส่วนน้ำสีเข้มดูดความร้อนมากกว่า ภาพ: NASA</figcaption></figure></div></div><h3 class="h5 fw-bold mt-5 mb-3">ผลกระทบต่อประเทศไทย</h3><div class="row g-4"><div class="col-md-6 col-lg-4"><div class="card warn h-100 p-4"><h4>น้ำท่วม</h4><p class="mb-0">World Bank ระบุว่าไทยอยู่ในกลุ่ม 10 ประเทศที่เสี่ยงน้ำท่วมมากที่สุดในโลก และการเปลี่ยนแปลงสภาพภูมิอากาศทำให้ความเสี่ยงสูงขึ้น เมืองและเขตอุตสาหกรรมโดยเฉพาะรอบกรุงเทพฯ เสี่ยงน้ำท่วมในเมือง</p></div></div><div class="col-md-6 col-lg-4"><div class="card warn h-100 p-4"><h4>กรุงเทพฯ กับระดับน้ำทะเล</h4><p class="mb-0">OECD ระบุว่ากรุงเทพฯ สูงจากระดับน้ำทะเลเฉลี่ยเพียงราว 1.5 เมตร ระดับน้ำทะเลสูงขึ้นราว 12 มม. ต่อปี และเมืองทรุดตัวราว 20 มม. ต่อปี รวมแล้วระดับน้ำเมื่อเทียบกับพื้นดินเพิ่มราว 32 มม. ต่อปี</p></div></div><div class="col-md-6 col-lg-4"><div class="card warn h-100 p-4"><h4>ภัยแล้งและการเกษตร</h4><p class="mb-0">ภาคเหนือและภาคตะวันออกเฉียงเหนือเสี่ยงภัยแล้ง การปลูกข้าวใช้น้ำมาก จึงเปราะบาง และความร้อนยังลดประสิทธิภาพการทำงานของแรงงาน เกษตรกรรมจ้างงานราวหนึ่งในสามของแรงงานทั้งประเทศ</p></div></div><div class="col-md-6 col-lg-4"><div class="card warn h-100 p-4"><h4>ชายฝั่งและทะเล</h4><p class="mb-0">เมืองชายฝั่งและแหล่งท่องเที่ยวเสี่ยงต่อการกัดเซาะและระดับน้ำทะเลสูงขึ้น น้ำทะเลที่อุ่นขึ้นและเป็นกรดมากขึ้นส่งผลต่อแนวปะการังและระบบนิเวศทางทะเลแล้ว ภาคประมงและกุ้งเลี้ยงก็อ่อนไหวต่อการเปลี่ยนแปลง</p></div></div><div class="col-md-6 col-lg-4"><div class="card warn h-100 p-4"><h4>เศรษฐกิจ</h4><p class="mb-0">World Bank ประเมินว่าผลกระทบทางกายภาพของการเปลี่ยนแปลงสภาพภูมิอากาศอาจลดจีดีพีของไทยราว 7–14% ภายในปี 2050 หากไม่ปรับตัวอย่างจริงจัง</p></div></div><div class="col-md-6 col-lg-4"><div class="card warn h-100 p-4"><h4>ความเหลื่อมล้ำ</h4><p class="mb-0">พื้นที่ชนบทและกลุ่มรายได้ต่ำ โดยเฉพาะภาคเหนือและภาคตะวันออกเฉียงเหนือ ได้รับผลกระทบมากกว่าและฟื้นตัวช้ากว่า ทำให้ปัญหาความเหลื่อมล้ำและความมั่นคงทางอาหารรุนแรงขึ้น</p></div></div></div><p class="src mt-3">แหล่งข้อมูล: World Bank, Thailand Country Climate and Development Report (3 ต.ค. 2025); OECD Economic Surveys: Thailand 2025; OECD Economic Outlook for Southeast Asia, China and India 2024</p>
+  <div class="note mt-4">NASA สรุปว่าผลกระทบของภาวะโลกร้อนจากมนุษย์เกิดขึ้นแล้ว ย้อนกลับไม่ได้สำหรับคนรุ่นนี้ และจะรุนแรงขึ้นตราบใดที่เรายังปล่อยก๊าซเรือนกระจกเพิ่ม แต่ <b>ทุกการลดการปล่อยช่วยลดความเสียหายได้</b></div>
+  <p class="src mt-3">แหล่งข้อมูล: NASA (The Ocean and Climate Change), WHO (Climate change and health), IPCC AR6 Synthesis Report</p>
+ </div>
+</section>
+<div class="forest-band" style="--bg:url('https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg')"><div><p>ต่อไป: วิธีลดโลกร้อน</p><a class="btn btn-sun btn-lg mt-3" href="solutions.html">ไปหน้า วิธีลดโลกร้อน →</a></div><span class="cr">ภาพ: NPS ผ่าน USGS</span></div>
+<footer class="text-center"><div class="container">© 2026 GREEN WORLD · เว็บไซต์ให้ความรู้เรื่องการลดภาวะโลกร้อน<br><span class="small">จัดทำโดย นายพิตตินันท์ คำศรี · นายภาณุวิชญ์ เอียดทอง · นางสาวจันทร์จิรา บุญดี</span></div></footer>
+<button id="top" aria-label="กลับขึ้นด้านบน">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// progress bar + back to top
+const bar=document.getElementById('bar'),topb=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';topb.style.display=h.scrollTop>500?'block':'none'});
+topb.onclick=()=>scrollTo({top:0});
+// counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to,d=+(el.dataset.dec||0);let s=null;
+ const step=t=>{s=s||t;const p=Math.min((t-s)/1200,1);el.textContent=(to*p).toFixed(d);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);io.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('.cnt').forEach(c=>io.observe(c));
+// falling leaves + reveal on scroll
+(function(){
+ document.documentElement.classList.add('js');
+ const hero=document.getElementById('home'),cols=['#7fc08d','#a8d5a2','#e3a935','#5fa774','#c9dd9b'];
+ if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<16;i++){const l=document.createElement('span');l.className='leaf';const z=10+Math.random()*16;
+   l.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;background:'+cols[i%cols.length]+';animation-duration:'+(9+Math.random()*9)+'s;animation-delay:'+(-Math.random()*14)+'s';
+   hero.appendChild(l)}
+ }
+ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  el.addEventListener('animationend',()=>el.classList.remove('rv','in'),{once:true});rio.unobserve(el)}),{threshold:.12});
+ document.querySelectorAll('section .card:not(.pledge),section h2.title,section .sub,section .fig,section .accordion,section .timeline,section .note').forEach((el,i)=>{
+  if(el.closest('.modal'))return;el.classList.add('rv');el.style.animationDelay=((i%4)*70)+'ms';rio.observe(el)});
+})();
+
+</script>
+</body>
+</html>

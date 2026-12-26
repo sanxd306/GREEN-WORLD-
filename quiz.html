@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบความรู้ | GREEN WORLD</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bs-body-font-family:'Noto Sans Thai',sans-serif;--forest:#14352a;--leaf:#3f9a62;--sun:#f2b134;--mint:#e8f3ec;--coral:#e8664a;--ink:#1d2b24}
+html{scroll-behavior:smooth}
+body{color:var(--ink);background:#fbfdfb;line-height:1.75}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--sun);z-index:2000}
+.navbar{background:var(--forest)}
+.navbar .nav-link{color:#cfe6d8;font-size:.92rem}
+.navbar .nav-link:hover,.navbar .nav-link.active{color:var(--sun)}
+.brand{font-weight:800;color:#fff;letter-spacing:.05em}
+.hero{position:relative;overflow:hidden;color:#fff;padding:110px 0 90px;background:radial-gradient(circle at 85% 20%,#2f7a55 0,transparent 45%),linear-gradient(160deg,#0e271f,#1d5b40)}
+.hero h1{font-weight:800;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.25}
+.earth{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle at 35% 30%,#7fd0a0,#2e8a5b 45%,#1b5a4a 70%);box-shadow:inset -25px -25px 50px rgba(0,0,0,.35),0 0 0 14px rgba(242,177,52,.12),0 0 0 34px rgba(242,177,52,.07);animation:pulse 4s ease-in-out infinite}
+.earth::after{content:"";position:absolute;inset:0;display:grid;place-items:center;font-size:8rem}
+@keyframes pulse{50%{box-shadow:inset -25px -25px 50px rgba(0,0,0,.35),0 0 0 22px rgba(232,102,74,.22),0 0 0 50px rgba(232,102,74,.08)}}
+@media(prefers-reduced-motion:reduce){.earth{animation:none}html{scroll-behavior:auto}}
+.btn-sun{background:var(--sun);color:#3a2a00;font-weight:600;border:0}.btn-sun:hover{background:#ffc552}
+.statbar{background:var(--sun);color:#2b2000;padding:28px 0}
+.statbar .n{font-size:2.3rem;font-weight:800;line-height:1.1}
+.statbar small{display:block}
+section{padding:72px 0}
+.alt{background:var(--mint)}
+.dark{background:var(--forest);color:#e3f1e8}
+.dark h2.title{color:#fff}
+h2.title{font-weight:800;color:var(--forest);position:relative;padding-bottom:14px;margin-bottom:10px}
+h2.title::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--leaf),var(--sun))}
+.sub{color:#5b6b62;max-width:70ch;margin-bottom:34px}
+.dark .sub{color:#b5d3c1}
+.card{border:0;border-radius:1rem;box-shadow:0 4px 18px rgba(20,53,42,.09)}
+.card h3,.card h4{font-size:1.1rem;font-weight:700;color:var(--forest)}
+.ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;background:var(--mint);margin-bottom:12px}
+.card.top{border-top:5px solid var(--leaf)}
+.card.warn{border-top:5px solid var(--coral)}
+.nav-pills .nav-link{color:var(--forest);font-weight:600}
+.nav-pills .nav-link.active{background:var(--forest)}
+.accordion-button:not(.collapsed){background:var(--mint);color:var(--forest)}
+.timeline{border-left:4px solid var(--leaf);padding-left:24px}
+.timeline .t{position:relative;margin-bottom:26px}
+.timeline .t::before{content:"";position:absolute;left:-35px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--sun);border:4px solid #fff;box-shadow:0 0 0 2px var(--leaf)}
+.note{border-left:5px solid var(--sun);background:#fff8e6;padding:14px 18px;border-radius:.5rem}
+.src{font-size:.78rem;color:#6b7c72}
+.dark .src{color:#9fc4ad}
+.quiz-opt{cursor:pointer;background:#fff;border:2px solid #d6e5db;border-radius:.6rem;padding:10px 14px;margin-bottom:8px}
+.quiz-opt:hover{border-color:var(--leaf)}
+.quiz-opt.correct{background:#d4efdc;border-color:var(--leaf)}
+.quiz-opt.wrong{background:#fbdcdc;border-color:var(--coral)}
+.pledge label{cursor:pointer}
+.progress{height:14px}.progress-bar{background:var(--leaf)}
+#top{position:fixed;right:18px;bottom:18px;display:none;z-index:1500;border-radius:50%;width:46px;height:46px;background:var(--sun);border:0;font-size:1.2rem}
+.fig img{width:100%;border-radius:.75rem;object-fit:cover;background:#dfeee5;box-shadow:0 4px 18px rgba(20,53,42,.15)}
+.fig figcaption{font-size:.82rem;color:#55665c;margin-top:8px;line-height:1.55}
+.dark .fig figcaption{color:#b5d3c1}
+.hero-img{width:100%;border-radius:1.2rem;box-shadow:0 20px 50px rgba(0,0,0,.45);aspect-ratio:4/3;object-fit:cover}
+.hero .fig figcaption{color:#b5d3c1}
+/* natural theme */
+:root{--forest:#1f4a34;--leaf:#4d8a5a;--sun:#e3a935;--mint:#eef2e3}
+body{background:#fbfaf3}
+.hero{background:linear-gradient(180deg,rgba(12,36,26,.45),rgba(12,36,26,.82)),url("https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg") center/cover no-repeat;padding:130px 0 120px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:56px;background:var(--sun);border-radius:56px 56px 0 0}
+.glass{background:rgba(255,255,255,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:1.6rem;padding:24px;color:#fff}
+.glass a{color:#fff;text-decoration:none;display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.glass a:last-child{border-bottom:0}
+.alt{background:#eef2e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 90c0-30 20-50 50-55-2 30-20 52-50 55z' fill='%234d8a5a' fill-opacity='.07'/%3E%3Cpath d='M85 40c10-12 22-14 32-10-2 12-12 22-26 22z' fill='%234d8a5a' fill-opacity='.06'/%3E%3C/svg%3E")}
+.alt,.dark{border-radius:56px 56px 0 0;margin-top:-28px;position:relative}
+.sol{overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;border-radius:1.6rem .6rem 1.6rem .6rem}
+.sol:hover,.sol:focus{transform:translateY(-6px);box-shadow:0 14px 30px rgba(31,74,52,.22);outline:0}
+.sol-img{width:100%;height:190px;object-fit:cover;background:#dfe8d6}
+.sol .more{color:var(--leaf);font-weight:600}
+.modal-content{border-radius:1.4rem;overflow:hidden}
+.modal-header{background:var(--mint)}
+.modal-body figure img{width:100%;max-height:340px;object-fit:cover;border-radius:.75rem;background:#dfe8d6}
+.modal-body h6{color:var(--forest);font-weight:700;margin-top:18px}
+/* beautiful extras */
+body{counter-reset:sec}
+section{counter-increment:sec}
+::selection{background:var(--sun);color:#2b2000}
+.navbar{background:rgba(20,53,42,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 18px rgba(0,0,0,.18)}
+.brand::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;background:var(--sun);border-radius:0 100% 0 100%;transform:rotate(-8deg)}
+.hero{padding:150px 0 140px}
+.hero .eyebrow{display:inline-block;padding:7px 18px;border:1px solid rgba(255,255,255,.4);border-radius:50px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:.85rem;letter-spacing:.08em;margin-bottom:22px}
+.hero h1{text-shadow:0 3px 24px rgba(0,0,0,.45);font-size:clamp(2.3rem,6vw,4.2rem)}
+.hero .lead{max-width:60ch;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero .btn{border-radius:50px;padding:.75rem 1.7rem;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s}
+.hero .btn:hover{transform:translateY(-3px)}
+.hero .container{position:relative;z-index:2}
+.scroll-cue{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);color:#fff;text-decoration:none;font-size:.78rem;letter-spacing:.2em;z-index:2;text-align:center;opacity:.85}
+.scroll-cue span{display:block;width:2px;height:34px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.leaf{position:absolute;top:-40px;border-radius:0 100% 0 100%;opacity:0;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.5}100%{transform:translate(90px,105vh) rotate(420deg);opacity:0}}
+.statbar{background:linear-gradient(100deg,#e3a935,#f0c05a 55%,#e3a935);box-shadow:inset 0 10px 24px rgba(0,0,0,.06)}
+.statbar .n{font-size:2.6rem;color:#2b2000}
+h2.title{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+h2.title::before{content:counter(sec,decimal-leading-zero) "  /  GREEN WORLD";display:block;font-size:.74rem;font-weight:600;letter-spacing:.22em;color:var(--leaf);margin-bottom:4px}
+.dark h2.title::before{color:var(--sun)}
+.card{transition:transform .3s,box-shadow .3s;border-radius:1.4rem .5rem 1.4rem .5rem}
+.card:not(.sol):hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,74,52,.16)}
+.card.top{border-top:0;position:relative;overflow:hidden}
+.card.top::before,.card.warn::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--leaf),var(--sun))}
+.card.warn{border-top:0;position:relative;overflow:hidden}
+.card.warn::before{background:linear-gradient(90deg,var(--coral),var(--sun))}
+.fig{overflow:hidden;border-radius:.9rem}
+.fig img{transition:transform .6s}
+.fig:hover img{transform:scale(1.04)}
+.timeline{border-image:linear-gradient(var(--leaf),var(--sun)) 1}
+.note{border-radius:.8rem;box-shadow:0 4px 14px rgba(227,169,53,.16)}
+.nav-pills .nav-link{border-radius:50px}
+.accordion-item{border-radius:1rem!important;overflow:hidden;margin-bottom:10px;border:1px solid #dbe6d2}
+.accordion-button{font-weight:600}
+.quiz-opt{transition:transform .15s,border-color .15s}
+.quiz-opt:hover{transform:translateX(4px)}
+.progress{border-radius:50px;background:#dfe8d6}
+.progress-bar{background:linear-gradient(90deg,var(--leaf),var(--sun));transition:width .5s}
+/* forest backdrop for all pages */
+body{background:#0e271f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(12,36,26,.45),rgba(12,36,26,.62)),url("https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg") center/cover no-repeat}
+section{background-color:rgba(251,250,243,.90)}
+section.alt{background-color:rgba(232,240,222,.88)}
+section.dark{background-color:rgba(10,32,23,.80)}
+section{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.card{background:rgba(255,255,255,.94)}
+.forest-band{position:relative;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:90px 20px 110px;background:linear-gradient(rgba(10,32,23,.38),rgba(10,32,23,.62)),var(--bg) center/cover fixed no-repeat}
+.forest-band p{max-width:30ch;margin:0 auto;font-size:clamp(1.5rem,3.6vw,2.5rem);font-weight:800;line-height:1.4;text-shadow:0 3px 22px rgba(0,0,0,.55)}
+.forest-band small{display:block;margin-top:14px;font-weight:400;font-size:.9rem;letter-spacing:.14em;color:#e9d9a0}
+.forest-band .cr{position:absolute;right:14px;bottom:44px;font-size:.7rem;color:rgba(255,255,255,.7)}
+h2.title{display:inline-block}
+h2.title::after{width:100%;height:4px;opacity:.9}
+@media(max-width:768px){.forest-band{background-attachment:scroll}}
+footer{background:linear-gradient(180deg,#14352a,#0b2119)}
+.js .rv:not(.in){opacity:0}
+.rv.in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.leaf,.scroll-cue span{animation:none}.js .rv:not(.in){opacity:1}.rv.in{animation:none}}
+footer{background:#0e271f;color:#b5d3c1;padding:36px 0}
+footer a,.dark a{color:var(--sun)}
+a.s{color:var(--forest);word-break:break-all}
+/* multi-page */
+.page-hero{position:relative;overflow:hidden;color:#fff;padding:120px 0 120px;background:linear-gradient(180deg,rgba(12,36,26,.5),rgba(12,36,26,.8)),var(--bg) center/cover no-repeat}
+.page-hero .container{position:relative;z-index:2}
+.page-hero h1{font-weight:800;font-size:clamp(2rem,5vw,3.4rem);text-shadow:0 3px 24px rgba(0,0,0,.5);line-height:1.25}
+.page-hero .lead{max-width:64ch;margin-top:14px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.page-hero .eyebrow{display:inline-block;padding:7px 18px;border:1px solid rgba(255,255,255,.4);border-radius:50px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:.85rem;letter-spacing:.08em;margin-bottom:20px}
+.page>section{margin-top:-44px!important;border-radius:48px 48px 0 0!important;position:relative}
+.page>section~section{margin-top:0!important;border-radius:0!important}
+.nav-link.active{color:var(--sun)!important;font-weight:600}
+.explore{display:block;text-decoration:none;color:inherit;overflow:hidden}
+.explore img{width:100%;height:170px;object-fit:cover;background:#dfe8d6;transition:transform .6s}
+.explore:hover img{transform:scale(1.06)}
+.explore .num{font-size:.75rem;letter-spacing:.2em;color:var(--leaf);font-weight:600}
+.explore h3{font-size:1.15rem;font-weight:700;color:var(--forest);margin:4px 0 8px}
+.explore p{color:#4a5b51;margin-bottom:10px;font-size:.95rem}
+.explore .more{color:var(--leaf);font-weight:600}
+/* Google Forms style quiz */
+.gf-wrap{max-width:770px;margin:0 auto}
+.gf-card{background:#fff;border-radius:10px;border:1px solid #dadce0;padding:22px 24px;margin-bottom:12px;position:relative}
+.gf-head{border-top:10px solid var(--forest)}
+.gf-card:focus-within{border-left:6px solid var(--forest)}
+.gf-card.err{border-color:#d93025}
+.gf-card .req{color:#d93025}
+.gf-q{display:block;font-size:1.02rem;font-weight:500;margin-bottom:12px}
+.gf-opt{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:8px;cursor:pointer;margin:0}
+.gf-opt:hover{background:#f1f6ee}
+.gf-opt input{accent-color:var(--forest);width:18px;height:18px;flex:none}
+.gf-msg{display:none;color:#d93025;font-size:.85rem;margin-top:8px}
+.gf-card.err .gf-msg{display:block}
+.gf-res.ok{border-left:6px solid var(--leaf)}
+.gf-res.no{border-left:6px solid #d93025}
+.gf-ans{font-size:.88rem;margin-top:10px;padding:8px 12px;border-radius:8px;background:#f1f6ee}
+</style>
+</head>
+<body class="page">
+<div id="bar"></div>
+<nav class="navbar navbar-expand-xl navbar-dark sticky-top">
+ <div class="container">
+  <a class="navbar-brand brand" href="index.html">GREEN WORLD</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainnav" aria-label="เปิดเมนู"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="mainnav">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+    <li class="nav-item"><a class="nav-link" href="knowledge.html">ความรู้เบื้องต้น</a></li>
+    <li class="nav-item"><a class="nav-link" href="impact.html">ผลกระทบ</a></li>
+    <li class="nav-item"><a class="nav-link" href="solutions.html">วิธีลดโลกร้อน</a></li>
+    <li class="nav-item"><a class="nav-link" href="conserve.html">อนุรักษ์สิ่งแวดล้อม</a></li>
+    <li class="nav-item"><a class="nav-link" href="activities.html">กิจกรรมรักษ์โลก</a></li>
+    <li class="nav-item"><a class="nav-link" href="facts.html">เกร็ดความรู้</a></li>
+    <li class="nav-item"><a class="nav-link active" href="quiz.html">แบบทดสอบ</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">เกี่ยวกับเรา</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+<header class="page-hero" style="--bg:url('https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NRG8%20trees.jpg')"><div class="container"><span class="eyebrow">GREEN WORLD · หน้า 7/8</span><h1>แบบทดสอบความรู้</h1><p class="lead mb-0">ลงทะเบียนก่อนทำ แล้วตอบคำถาม 10 ข้อในรูปแบบแบบฟอร์มคล้าย Google Forms เมื่อส่งคำตอบแล้วจะเห็นคะแนนและเฉลยทันที</p></div></header>
+<section id="quiz">
+ <div class="container">
+  
+  
+  <div class="gf-wrap">
+   <form id="loginForm" novalidate>
+    <div class="gf-card gf-head"><h3 class="h4 fw-bold">ลงทะเบียนเข้าทำแบบทดสอบ</h3><p class="mb-0 text-muted">กรอกข้อมูลให้ครบก่อนเริ่มทำ <span class="req">* จำเป็นต้องกรอก</span></p></div>
+    <div class="gf-card"><label class="gf-q" for="fSchool">สถานศึกษา <span class="req">*</span></label><input id="fSchool" class="form-control" maxlength="80" autocomplete="organization" placeholder="ชื่อวิทยาลัย / โรงเรียน"><div class="gf-msg">กรุณากรอกชื่อสถานศึกษา</div></div>
+    <div class="gf-card"><label class="gf-q" for="fName">ชื่อ-นามสกุล <span class="req">*</span></label><input id="fName" class="form-control" maxlength="80" autocomplete="name" placeholder="เช่น นายสมชาย ใจดี"><div class="gf-msg">กรุณากรอกชื่อ-นามสกุล</div></div>
+    <div class="gf-card"><label class="gf-q" for="fLevel">ระดับชั้น <span class="req">*</span></label><select id="fLevel" class="form-select"><option value="">เลือกระดับชั้น</option><option>ปวช.1</option><option>ปวช.2</option><option>ปวช.3</option><option>ปวส.1</option><option>ปวส.2</option></select><div class="gf-msg">กรุณาเลือกระดับชั้น</div></div>
+    <div class="gf-card"><label class="gf-q" for="fNo">เลขที่ <span class="req">*</span></label><input id="fNo" class="form-control" type="number" min="1" max="99" inputmode="numeric" placeholder="1 - 99"><div class="gf-msg">กรุณากรอกเลขที่ (1 ถึง 99)</div></div>
+    <button class="btn btn-success btn-lg" type="submit">เริ่มทำแบบทดสอบ</button>
+   </form>
+
+   <div id="quizArea" class="d-none">
+    <div class="gf-card gf-head d-flex flex-wrap justify-content-between align-items-center gap-2">
+     <div><div class="fw-bold">ผู้ทำแบบทดสอบ</div><div id="whoText" class="text-muted"></div></div>
+     <button type="button" class="btn btn-outline-secondary btn-sm" id="logout">ออกจากระบบ / เปลี่ยนผู้ทำ</button>
+    </div>
+    <div class="mb-3"><div class="progress"><div class="progress-bar" id="qProg" style="width:0%"></div></div><div class="small text-white mt-1" id="qProgTxt"></div></div>
+    <form id="quizForm" novalidate>
+     <div id="qList"></div>
+     <button class="btn btn-success btn-lg" type="submit" id="qSubmit">ส่งคำตอบ</button>
+     <button class="btn btn-outline-secondary btn-lg ms-2" type="reset" id="qReset">ล้างคำตอบ</button>
+    </form>
+    <div id="resultArea" class="mt-3"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="forest-band" style="--bg:url('https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/Volunteers%20in%20Hakalau%20Forest.jpg?itok=dgBwek53')"><div><p>ต่อไป: เกี่ยวกับเรา</p><a class="btn btn-sun btn-lg mt-3" href="about.html">ไปหน้า เกี่ยวกับเรา →</a></div><span class="cr">ภาพ: USGS/USFWS</span></div>
+<footer class="text-center"><div class="container">© 2026 GREEN WORLD · เว็บไซต์ให้ความรู้เรื่องการลดภาวะโลกร้อน<br><span class="small">จัดทำโดย นายพิตตินันท์ คำศรี · นายภาณุวิชญ์ เอียดทอง · นางสาวจันทร์จิรา บุญดี</span></div></footer>
+<button id="top" aria-label="กลับขึ้นด้านบน">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// quiz: login + Google Forms style
+const SHEET_URL=""; // วาง URL ของ Google Apps Script (Web app) ที่นี่ เพื่อส่งผลเข้า Google Sheets ของครู
+const Q=[
+{q:"ก๊าซเรือนกระจกที่เพิ่มขึ้นมากที่สุดจากการเผาเชื้อเพลิงฟอสซิลคือข้อใด",o:["ออกซิเจน","คาร์บอนไดออกไซด์","ไนโตรเจน"],a:1,e:"การเผาถ่านหินและน้ำมันทำให้คาร์บอนรวมกับออกซิเจนเป็น CO₂ ซึ่งสูงขึ้นเกือบ 50% ตั้งแต่ปี 1750"},
+{q:"ตามรายงาน IPCC ปี 2023 อุณหภูมิโลกปี 2011–2020 สูงกว่าช่วง 1850–1900 ประมาณเท่าใด",o:["0.1°C","1.1°C","5°C"],a:1,e:"ประมาณ 1.1°C โดยพื้นดินร้อนขึ้นมากกว่ามหาสมุทร"},
+{q:"ก๊าซใดมาจากนาข้าว หลุมฝังกลบ และปศุสัตว์",o:["มีเทน","ฮีเลียม","อาร์กอน"],a:0,e:"มีเทนเกิดจากการย่อยสลายอินทรียวัตถุ การย่อยอาหารของปศุสัตว์ และการรั่วไหลของก๊าซธรรมชาติ"},
+{q:"ดวงอาทิตย์อธิบายภาวะโลกร้อนในครึ่งศตวรรษที่ผ่านมาได้หรือไม่",o:["ได้ทั้งหมด","ได้ครึ่งหนึ่ง","ไม่ได้ เพราะพลังงานจากดวงอาทิตย์ไม่สอดคล้องกับแนวโน้มอุณหภูมิ"],a:2,e:"NASA สรุปว่าไม่น่าเป็นไปได้อย่างยิ่งที่ดวงอาทิตย์เป็นสาเหตุหลัก"},
+{q:"มหาสมุทรดูดซับความร้อนส่วนเกินจากภาวะโลกร้อนประมาณเท่าใด",o:["ประมาณ 10%","ประมาณ 50%","ประมาณ 90%"],a:2,e:"ประมาณ 90% ซึ่งทำให้น้ำทะเลอุ่นขึ้นและขยายตัว"},
+{q:"CO₂ ที่ละลายลงมหาสมุทรทำให้เกิดอะไร",o:["น้ำทะเลเป็นกรดมากขึ้น","น้ำทะเลจืดลง","น้ำทะเลเย็นลง"],a:0,e:"เรียกว่าการเป็นกรดของมหาสมุทร กระทบสัตว์ทะเลที่สร้างเปลือกและปะการัง"},
+{q:"หลัก 3R ที่ควรทำเป็นอันดับแรกคือข้อใด",o:["Recycle","Reduce","Replace"],a:1,e:"Reduce (ลดการใช้) ลดปัญหาตั้งแต่ต้นทาง ดีกว่าเก็บกวาดภายหลัง"},
+{q:"ประเทศไทยประกาศเป้าหมายปล่อยก๊าซเรือนกระจกสุทธิเป็นศูนย์ในปีใด (ตามที่ประกาศใน COP26)",o:["พ.ศ. 2573","พ.ศ. 2593","พ.ศ. 2608"],a:2,e:"ไทยประกาศความเป็นกลางทางคาร์บอนปี 2593 (ค.ศ. 2050) และ Net Zero ปี 2608 (ค.ศ. 2065) ควรตรวจสอบเป้าหมายล่าสุดจาก อบก."},
+{q:"ข้อใดอธิบายความต่างระหว่าง อากาศ (weather) กับ ภูมิอากาศ (climate) ได้ถูกต้อง",o:["อากาศคือสภาพในช่วงสั้น ๆ ส่วนภูมิอากาศคือแนวโน้มระยะยาวหลายสิบปี","ทั้งสองอย่างมีความหมายเหมือนกันทุกประการ","อากาศวัดเป็นศตวรรษ ส่วนภูมิอากาศวัดเป็นชั่วโมง"],a:0,e:"วันที่หนาวจัดเพียงวันเดียวไม่ได้หักล้างภาวะโลกร้อน เพราะภาวะโลกร้อนดูจากแนวโน้มระยะยาว"},
+{q:"ตามรายงานของ World Bank และ OECD กรุงเทพฯ เสี่ยงต่อปัญหาใดเป็นพิเศษ",o:["หิมะตกหนัก","ภูเขาไฟระเบิด","น้ำท่วมและน้ำทะเลหนุนสูง เพราะเป็นพื้นที่ต่ำและทรุดตัว"],a:2,e:"OECD ระบุว่ากรุงเทพฯ สูงจากระดับน้ำทะเลเฉลี่ยเพียงราว 1.5 เมตร และกำลังทรุดตัว ขณะที่ระดับน้ำทะเลสูงขึ้น"}
+];
+const LV=["ปวช.1","ปวช.2","ปวช.3","ปวส.1","ปวส.2"],LET=["ก","ข","ค","ง"],UK="gw_user";
+const $=id=>document.getElementById(id);
+let user=null,submitted=false;
+const getU=()=>{try{return JSON.parse(localStorage.getItem(UK)||"null")}catch(e){return null}};
+const setU=u=>{try{u?localStorage.setItem(UK,JSON.stringify(u)):localStorage.removeItem(UK)}catch(e){}};
+const lf=$("loginForm"),qf=$("quizForm");
+function fieldErr(id,bad){$(id).closest(".gf-card").classList.toggle("err",bad);return bad}
+lf.addEventListener("submit",e=>{
+ e.preventDefault();
+ const school=$("fSchool").value.trim(),name=$("fName").value.trim(),level=$("fLevel").value,no=parseInt($("fNo").value,10);
+ let bad=false;
+ bad=fieldErr("fSchool",school.length<2)||bad;
+ bad=fieldErr("fName",name.length<2)||bad;
+ bad=fieldErr("fLevel",LV.indexOf(level)<0)||bad;
+ bad=fieldErr("fNo",!(no>=1&&no<=99))||bad;
+ if(bad){const f=lf.querySelector(".gf-card.err");if(f)f.scrollIntoView({behavior:"smooth",block:"center"});return}
+ user={school:school,name:name,level:level,no:no,attempt:0};setU(user);enter();
+});
+lf.addEventListener("input",e=>{const c=e.target.closest(".gf-card");if(c)c.classList.remove("err")});
+function enter(){
+ lf.classList.add("d-none");$("quizArea").classList.remove("d-none");
+ $("whoText").textContent=user.name+" · "+user.school+" · "+user.level+" · เลขที่ "+user.no;
+ buildQ();
+}
+function buildQ(){
+ submitted=false;$("resultArea").innerHTML="";
+ $("qSubmit").classList.remove("d-none");$("qReset").classList.remove("d-none");
+ $("qList").innerHTML=Q.map((it,i)=>'<div class="gf-card" data-i="'+i+'"><div class="gf-q">'+(i+1)+'. '+it.q+' <span class="req">*</span></div>'+
+  it.o.map((t,j)=>'<label class="gf-opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+t+'</span></label>').join("")+
+  '<div class="gf-msg">ต้องตอบคำถามนี้</div></div>').join("");
+ prog();
+}
+function prog(){
+ let n=0;Q.forEach((_,i)=>{if(qf.querySelector('input[name="q'+i+'"]:checked'))n++});
+ $("qProg").style.width=(n*100/Q.length)+"%";$("qProgTxt").textContent="ตอบแล้ว "+n+" / "+Q.length+" ข้อ";
+}
+qf.addEventListener("change",e=>{if(submitted)return;const c=e.target.closest(".gf-card");if(c)c.classList.remove("err");prog()});
+qf.addEventListener("reset",()=>setTimeout(()=>{qf.querySelectorAll(".gf-card").forEach(c=>c.classList.remove("err"));prog()},0));
+qf.addEventListener("submit",e=>{
+ e.preventDefault();if(submitted)return;
+ const ans=[];let bad=null;
+ Q.forEach((_,i)=>{
+  const c=qf.querySelector('input[name="q'+i+'"]:checked'),card=qf.querySelector('.gf-card[data-i="'+i+'"]');
+  ans.push(c?+c.value:-1);if(!c){card.classList.add("err");if(!bad)bad=card}
+ });
+ if(bad){bad.scrollIntoView({behavior:"smooth",block:"center"});return}
+ submitted=true;
+ let score=0;ans.forEach((a,i)=>{if(a===Q[i].a)score++});
+ user.attempt=(user.attempt||0)+1;setU(user);
+ qf.querySelectorAll("input").forEach(x=>{x.disabled=true});
+ $("qSubmit").classList.add("d-none");$("qReset").classList.add("d-none");
+ show(score,ans);
+ send({school:user.school,name:user.name,level:user.level,no:user.no,attempt:user.attempt,score:score,total:Q.length,answers:ans.map((a,i)=>(i+1)+":"+LET[a]),time:new Date().toISOString()});
+});
+function show(score,ans){
+ const pct=Math.round(score*100/Q.length);
+ let h='<div class="gf-card gf-head"><h3 class="h4 fw-bold mb-1">คะแนนของคุณ '+score+' / '+Q.length+' ('+pct+'%)</h3><p class="mb-2">'+(score>=7?"ยอดเยี่ยม คุณเข้าใจเรื่องภาวะโลกร้อนได้ดี":"ลองอ่านเนื้อหาอีกรอบแล้วทำใหม่นะ")+'</p><div id="sendStat" class="small text-muted"></div></div>';
+ Q.forEach((it,i)=>{
+  const ok=ans[i]===it.a;
+  h+='<div class="gf-card gf-res '+(ok?"ok":"no")+'"><div class="gf-q">'+(i+1)+'. '+it.q+'</div><div>คำตอบของคุณ: <b>'+it.o[ans[i]]+'</b> ('+(ok?"ถูกต้อง":"ไม่ถูกต้อง")+')</div>'+
+   (ok?'':'<div class="gf-ans">เฉลย: <b>'+it.o[it.a]+'</b></div>')+'<div class="gf-ans">'+it.e+'</div></div>';
+ });
+ h+='<button type="button" class="btn btn-success btn-lg" id="again">ทำใหม่อีกครั้ง</button>';
+ $("resultArea").innerHTML=h;
+ $("again").onclick=()=>{qf.querySelectorAll("input").forEach(x=>{x.disabled=false});buildQ();$("quizArea").scrollIntoView({behavior:"smooth"})};
+ $("resultArea").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function send(p){
+ const el=$("sendStat");
+ if(!SHEET_URL){el.textContent="หมายเหตุ: ยังไม่ได้เชื่อมต่อ Google Sheets ผลนี้ยังไม่ถูกส่งให้ครู";return}
+ el.textContent="กำลังส่งผล...";
+ fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})
+  .then(()=>{el.textContent="ส่งผลไปยังระบบของครูแล้ว"})
+  .catch(()=>{el.textContent="ส่งผลไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วแจ้งครู"});
+}
+$("logout").onclick=()=>{setU(null);user=null;$("quizArea").classList.add("d-none");lf.classList.remove("d-none");lf.reset();$("quiz").scrollIntoView({behavior:"smooth"})};
+user=getU();if(user&&user.name&&LV.indexOf(user.level)>=0)enter();
+// progress bar + back to top
+const bar=document.getElementById('bar'),topb=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';topb.style.display=h.scrollTop>500?'block':'none'});
+topb.onclick=()=>scrollTo({top:0});
+// counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to,d=+(el.dataset.dec||0);let s=null;
+ const step=t=>{s=s||t;const p=Math.min((t-s)/1200,1);el.textContent=(to*p).toFixed(d);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);io.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('.cnt').forEach(c=>io.observe(c));
+// falling leaves + reveal on scroll
+(function(){
+ document.documentElement.classList.add('js');
+ const hero=document.getElementById('home'),cols=['#7fc08d','#a8d5a2','#e3a935','#5fa774','#c9dd9b'];
+ if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<16;i++){const l=document.createElement('span');l.className='leaf';const z=10+Math.random()*16;
+   l.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;background:'+cols[i%cols.length]+';animation-duration:'+(9+Math.random()*9)+'s;animation-delay:'+(-Math.random()*14)+'s';
+   hero.appendChild(l)}
+ }
+ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  el.addEventListener('animationend',()=>el.classList.remove('rv','in'),{once:true});rio.unobserve(el)}),{threshold:.12});
+ document.querySelectorAll('section .card:not(.pledge),section h2.title,section .sub,section .fig,section .accordion,section .timeline,section .note').forEach((el,i)=>{
+  if(el.closest('.modal'))return;el.classList.add('rv');el.style.animationDelay=((i%4)*70)+'ms';rio.observe(el)});
+})();
+
+</script>
+</body>
+</html>
